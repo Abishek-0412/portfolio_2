@@ -92,17 +92,90 @@ export const projects = [
   },
 ];
 
+export type TerminalLine = { t: "cmd" | "err" | "note" | "sum"; text: string };
+
+/** What a project card shows on its left: a screenshot, a phone or device render, or real terminal output. */
+export type ProjectVisual =
+  | { kind: "image"; src: string; frame: "phone" | "device" | "screen"; alt: string }
+  | { kind: "terminal"; title: string; lines: TerminalLine[] };
+
+export type OwnProject = {
+  name: string;
+  tagline: string;
+  status: string;
+  platform: string;
+  accent: string;
+  description: string;
+  highlights: string[];
+  tags: string[];
+  visual: ProjectVisual;
+  links: { label: string; href: string }[];
+};
+
 /** Independent projects, separate from company delivery. */
-export const ownProjects = [
+export const ownProjects: OwnProject[] = [
+  {
+    name: "Keelson",
+    tagline: "One memory and one toolset for every coding agent",
+    status: "Released · v0.1.2",
+    platform: "Desktop · Linux and Windows",
+    accent: "#4fb6c2",
+    description:
+      "A desktop app that gives Claude Code, Codex and Cursor the same project memory. Agents propose decisions, a person accepts or rejects them, and every agent recalls the accepted ones over MCP. It also keeps one list of MCP servers and skills and syncs it into each agent.",
+    highlights: [
+      "Decision board: agents propose, a person accepts or rejects",
+      "Agents recall decisions and architecture notes over MCP",
+      "One MCP server list synced to Claude Code, Codex and Cursor",
+      "Skills shared to every agent from one folder",
+      "Rulewarden page to manage each repo's rules",
+    ],
+    tags: ["Electron", "React", "TypeScript", "Node.js", "MCP", "Tailwind CSS"],
+    visual: { kind: "image", src: "/image/keelson-board.webp", frame: "screen", alt: "The Keelson decision board with proposed, accepted and superseded decisions" },
+    links: [
+      { label: "View on GitHub", href: "https://github.com/Abishek-0412/Keelson" },
+      { label: "Download", href: "https://github.com/Abishek-0412/Keelson/releases/latest" },
+    ],
+  },
+  {
+    name: "Rulewarden",
+    tagline: "Rules for AI agents, checked on every commit",
+    status: "Published on npm · v0.1.0",
+    platform: "CLI · Git hook · MCP server",
+    accent: "#e0a43a",
+    description:
+      "A rule in AGENTS.md is a request that agents sometimes break. Rulewarden writes the important rules into rulewarden.yaml and checks them in a git hook, in CI and inside the agent's own loop, so a broken rule stops the commit with a message the agent can act on.",
+    highlights: [
+      "Nine rule types: files, text, imports, calls, names, pairs, size, dependencies, commits",
+      "Built-in rules for secrets, .env files and merge markers",
+      "Agent-only rules: agents cannot edit CI or the rule files",
+      "Read-only MCP server so agents check their own changes",
+      "Published with npm provenance",
+    ],
+    tags: ["TypeScript", "Node.js", "MCP", "Babel parser", "Zod", "YAML"],
+    visual: {
+      kind: "terminal",
+      title: "git commit",
+      lines: [
+        { t: "cmd", text: 'git commit -m "Add checkout flow"' },
+        { t: "err", text: "✖ .env  no-env-files" },
+        { t: "note", text: "Do not commit .env files." },
+        { t: "err", text: "✖ src/app.ts:2  no-debugger" },
+        { t: "note", text: "Remove the debugger statement." },
+        { t: "sum", text: "2 errors · 6 rules checked · changes by claude" },
+        { t: "note", text: "Fix the errors above, then commit again." },
+      ],
+    },
+    links: [
+      { label: "View on GitHub", href: "https://github.com/Abishek-0412/Rulewarden" },
+      { label: "npm", href: "https://www.npmjs.com/package/rulewarden" },
+    ],
+  },
   {
     name: "AV Chat",
-    wide: false,
     tagline: "Private chat that keeps nothing on disk",
     status: "In development",
     platform: "Android",
     accent: "#1aa37a",
-    image: "/image/av-chat.png",
-    repo: "https://github.com/Abishek-0412/AV_chat",
     description:
       "An Android messenger with end-to-end encryption. Messages stay in memory and clear when the app closes. No database and no cloud copy. One-to-one and group calls run over WebRTC through a Dart relay that stores nothing.",
     highlights: [
@@ -113,16 +186,15 @@ export const ownProjects = [
       "Stateless relay: memory only, nothing written to disk",
     ],
     tags: ["Flutter", "Dart", "WebRTC", "E2E encryption", "MVVM"],
+    visual: { kind: "image", src: "/image/av-chat.png", frame: "phone", alt: "" },
+    links: [{ label: "View on GitHub", href: "https://github.com/Abishek-0412/AV_chat" }],
   },
   {
     name: "VockyCall",
-    wide: true,
     tagline: "Voice calls over WiFi and Bluetooth, offline",
     status: "Unreleased",
     platform: "Android",
     accent: "#4aa3e8",
-    image: "/image/vocky.png",
-    repo: "https://github.com/Abishek-0412/vocky_call",
     description:
       "Local voice calls between Android phones over WiFi or Bluetooth. No internet, SIM, or server. WiFi calls use WebRTC. Bluetooth calls use a native Kotlin RFCOMM service, with group calls and push-to-talk included.",
     highlights: [
@@ -133,6 +205,8 @@ export const ownProjects = [
       "Push-to-talk, mute, and speaker or earpiece",
     ],
     tags: ["Flutter", "Dart", "WebRTC", "Kotlin", "Riverpod", "Bluetooth"],
+    visual: { kind: "image", src: "/image/vocky.png", frame: "device", alt: "" },
+    links: [{ label: "View on GitHub", href: "https://github.com/Abishek-0412/vocky_call" }],
   },
 ];
 

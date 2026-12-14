@@ -86,8 +86,6 @@ export function Work() {
   return (
     <section id="work" className={`${container} pt-24 md:pt-36`}>
       <SectionHeader
-        index="02"
-        label="Selected Projects"
         title="Built for Production,"
         accent="Designed to Scale."
         aside="Five platforms across e-commerce, rewards, mobile, AI agents and medical imaging — each one taken from architecture to delivery."

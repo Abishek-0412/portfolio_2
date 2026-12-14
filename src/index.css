@@ -30,6 +30,16 @@ body {
   color: var(--color-ink);
 }
 
+html {
+  scrollbar-color: rgb(243 239 232 / 0.25) var(--color-ink);
+  caret-color: var(--color-ember);
+}
+
+p,
+li {
+  text-wrap: pretty;
+}
+
 .hero-bg {
   background-color: #100e0c;
   background-image:

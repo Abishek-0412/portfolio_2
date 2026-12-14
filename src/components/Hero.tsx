@@ -3,7 +3,7 @@ import { useEffect, useState } from "react";
 import { profile } from "../data";
 import { container, ease, RevealText } from "./ui";
 
-const ring = "FULL STACK • DEVELOPER LEAD • REACT • NODE • GO • AWS • AI AGENTS • ";
+const ring = "FULL STACK • DEVELOPER LEAD • REACT • NODE • GO • AWS • AI AGENTS •\u00a0";
 
 function RotatingBuild({ ready }: { ready: boolean }) {
   const [i, setI] = useState(0);
@@ -116,7 +116,9 @@ function Portrait({ ready, sx, sy, ringRotate }: {
                 <path id="circle" d="M100,100 m-82,0 a82,82 0 1,1 164,0 a82,82 0 1,1 -164,0" />
               </defs>
               <text className="fill-cream text-[12.5px] tracking-[0.16em]">
-                <textPath href="#circle">{ring}</textPath>
+                <textPath href="#circle" textLength={515} lengthAdjust="spacing">
+                  {ring}
+                </textPath>
               </text>
             </motion.g>
           </motion.svg>
@@ -164,18 +166,6 @@ export function Hero({ ready }: { ready: boolean }) {
           <Portrait ready={ready} sx={sx} sy={sy} ringRotate={ringRotate} />
         </div>
         <div className="md:order-1 md:col-span-7">
-        <motion.p
-          className="mb-6 flex items-center gap-3 text-xs tracking-[0.25em] text-cream/75 uppercase"
-          initial={{ opacity: 0 }}
-          animate={ready ? { opacity: 1 } : {}}
-          transition={{ delay: 0.1, duration: 0.6 }}
-        >
-          <span className="relative flex h-2 w-2">
-            <span className="absolute inline-flex h-full w-full animate-ping rounded-full bg-ember opacity-70" />
-            <span className="relative inline-flex h-2 w-2 rounded-full bg-ember" />
-          </span>
-          Full Stack · AI-Integrated Development
-        </motion.p>
         <h1 className="text-[14vw] leading-[0.95] font-normal tracking-tight md:text-[7vw] xl:text-[6.75rem]">
           <RevealText text="Engineering" animate={ready} delay={0.05} className="block" />
           <RevealText text="Systems" animate={ready} delay={0.13} className="block" />

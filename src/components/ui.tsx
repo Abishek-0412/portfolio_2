@@ -132,17 +132,13 @@ export function PillButton({
 
 export const container = "mx-auto w-full max-w-[1440px] px-5 md:px-10";
 
-/** Editorial section header: index + label in the left 3 columns, title in the right 9. */
+/** Editorial section header: the title sits in the right 9 columns, so the page keeps its left margin rhythm. */
 export function SectionHeader({
-  index,
-  label,
   title,
   accent,
   aside,
   light = false,
 }: {
-  index: string;
-  label: string;
   title: string;
   accent?: string;
   aside?: ReactNode;
@@ -150,17 +146,13 @@ export function SectionHeader({
 }) {
   return (
     <div className="mb-14 grid gap-6 md:mb-20 md:grid-cols-12 md:gap-8">
-      <FadeUp className={`flex items-center gap-3 text-xs tracking-[0.22em] uppercase md:col-span-3 md:items-start md:pt-4 ${light ? "text-ink/55" : "text-muted"}`}>
-        <span className={light ? "text-blood" : "text-ember"}>({index})</span>
-        {label}
-      </FadeUp>
-      <div className="md:col-span-9">
-        <h2 className="text-[2.6rem] leading-[1.02] tracking-tight md:text-[4.4vw] xl:text-[4.25rem]">
+      <div className="md:col-span-9 md:col-start-4">
+        <h2 className="text-[2.6rem] leading-[1.02] tracking-tight text-balance md:text-[4.4vw] xl:text-[4.25rem]">
           <RevealText text={title} className="block" />
           {accent && <RevealText text={accent} className={`block ${light ? "text-blood" : "text-muted"}`} delay={0.12} />}
         </h2>
         {aside && (
-          <FadeUp delay={0.2} className={`mt-6 max-w-xl text-base leading-relaxed md:text-lg ${light ? "text-ink/65" : "text-muted"}`}>
+          <FadeUp delay={0.2} className={`mt-6 max-w-xl text-base leading-relaxed text-pretty md:text-lg ${light ? "text-ink/70" : "text-muted"}`}>
             {aside}
           </FadeUp>
         )}

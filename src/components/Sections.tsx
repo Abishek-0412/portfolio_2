@@ -3,12 +3,15 @@ import {
   animate,
   motion,
   useInView,
+  useReducedMotion,
   useScroll,
   useTransform,
   type MotionValue,
 } from "framer-motion";
 import { useEffect, useRef, useState } from "react";
 import { agentRun, ai, experience, faqs, flow, milestones, profile, reasons, skills, stats, tools } from "../data";
+import { ArrowUpRight, Spark } from "./icons";
+import { TerminalFrame } from "./Terminal";
 import { container, ease, FadeUp, PillButton, RevealText, SectionHeader } from "./ui";
 
 /* ───────────────────────── About ───────────────────────── */
@@ -33,9 +36,11 @@ function Counter({ value, suffix }: { value: number; suffix: string }) {
 }
 
 function ScrollWord({ word, progress, range }: { word: string; progress: MotionValue<number>; range: [number, number] }) {
-  const opacity = useTransform(progress, range, [0.18, 1]);
+  const reduce = useReducedMotion();
+  // 0.4 keeps unread words at 3:1 contrast, so the paragraph stays legible mid-scroll.
+  const opacity = useTransform(progress, range, [0.4, 1]);
   return (
-    <motion.span style={{ opacity }} className="inline-block">
+    <motion.span style={reduce ? undefined : { opacity }} className="inline-block">
       {word}&nbsp;
     </motion.span>
   );
@@ -48,7 +53,7 @@ export function About() {
 
   return (
     <section id="about" className={`${container} pt-24 pb-20 md:pt-36 md:pb-28`}>
-      <SectionHeader index="01" label="About" title="Full Stack Engineer," accent="AI-Integrated Builder." />
+      <SectionHeader title="Full Stack Engineer," accent="AI-Integrated Builder." />
 
       <div className="grid gap-10 md:grid-cols-12 md:gap-8">
         <FadeUp className="md:col-span-3">
@@ -92,7 +97,7 @@ export function Marquee() {
         {row.map((t, i) => (
           <span key={i} className="flex items-center gap-10">
             <span className={i % 2 ? "text-outline" : "text-cream"}>{t}</span>
-            <span className="text-2xl text-ember md:text-3xl">✦</span>
+            <Spark className="h-6 w-6 text-ember md:h-8 md:w-8" />
           </span>
         ))}
       </div>
@@ -107,7 +112,7 @@ export function Experience() {
 
   return (
     <section id="experience" className={`${container} py-24 md:py-36`}>
-      <SectionHeader index="04" label="Experience" title="Leading Teams," accent="Shipping Systems." />
+      <SectionHeader title="Leading Teams," accent="Shipping Systems." />
 
       <div className="grid gap-10 md:grid-cols-12 md:gap-8">
         <FadeUp className="md:col-span-3">
@@ -224,14 +229,15 @@ function AgentTerminal() {
   const progress = shown / (agentRun.length - 1);
 
   return (
-    <div ref={ref} className="relative overflow-hidden rounded-2xl border border-white/10 bg-[#0c0705] shadow-[0_30px_120px_-30px_rgba(155,123,255,0.35)]">
-      <div className="pointer-events-none absolute -top-24 -right-24 h-72 w-72 rounded-full bg-[#9b7bff] opacity-25 blur-3xl" />
-      <div className="relative flex items-center gap-2 border-b border-white/10 px-4 py-3">
-        <span className="h-2.5 w-2.5 rounded-full bg-[#ff5f57]" />
-        <span className="h-2.5 w-2.5 rounded-full bg-[#febc2e]" />
-        <span className="h-2.5 w-2.5 rounded-full bg-[#28c840]" />
-        <span className="ml-3 font-mono text-xs text-cream/50">aRa — agent run</span>
-      </div>
+    <div ref={ref}>
+      <TerminalFrame
+        title="aRa — agent run"
+        footer={
+          <div className="relative h-1 bg-white/5">
+            <motion.div className="h-full bg-gradient-to-r from-[#9b7bff] to-ember" animate={{ width: `${progress * 100}%` }} transition={{ duration: 0.5, ease }} />
+          </div>
+        }
+      >
       <div className="relative min-h-[320px] space-y-2.5 p-5 font-mono text-[13px] leading-relaxed md:p-6 md:text-sm">
         <p className="text-cream">
           <span className="text-ember">➜</span> <span className="text-cream/50">~</span> {cmd.slice(0, typed)}
@@ -255,9 +261,7 @@ function AgentTerminal() {
           );
         })}
       </div>
-      <div className="relative h-1 bg-white/5">
-        <motion.div className="h-full bg-gradient-to-r from-[#9b7bff] to-ember" animate={{ width: `${progress * 100}%` }} transition={{ duration: 0.5, ease }} />
-      </div>
+      </TerminalFrame>
     </div>
   );
 }
@@ -266,8 +270,6 @@ export function AiDev() {
   return (
     <section id="ai" className={`${container} py-24 md:py-36`}>
       <SectionHeader
-        index="05"
-        label="AI-Integrated Dev"
         title="Agents in the Loop,"
         accent="Not Just in the Pitch."
         aside="I design LLM pipelines and agent systems for real workflows — and use AI tooling every day to ship faster without cutting corners."
@@ -329,8 +331,6 @@ export function HowIBuild() {
   return (
     <section id="process" className={`${container} py-24 md:py-36`}>
       <SectionHeader
-        index="06"
-        label="How I Build"
         title="Architecture That"
         accent="Holds Under Load."
         aside="Event-driven services, async workers and a tuned data layer — instrumented end to end so every request can be traced."
@@ -395,8 +395,6 @@ export function Stack() {
     <section id="stack" className="rounded-[2.5rem] bg-cream text-ink">
       <div className={`${container} py-24 md:py-36`}>
         <SectionHeader
-          index="07"
-          label="Stack"
           title="Tools of the Trade"
           accent="Across the Stack."
           aside="Comprehensive knowledge built through years of hands-on engineering — frontend to cloud, with security and observability baked in."
@@ -428,7 +426,7 @@ export function Faq() {
   const [open, setOpen] = useState<number | null>(0);
   return (
     <section id="faq" className={`${container} py-24 md:py-36`}>
-      <SectionHeader index="08" label="FAQ" title="Frequently Asked" accent="Questions" />
+      <SectionHeader title="Frequently Asked" accent="Questions" />
       <div className="md:grid md:grid-cols-12 md:gap-8">
         <ul className="border-t border-line md:col-span-9 md:col-start-4">
           {faqs.map((f, i) => {
@@ -482,10 +480,7 @@ export function Contact() {
     <section id="contact" ref={ref} className="hero-bg grain relative overflow-hidden rounded-t-[2.5rem]">
       <div className={`${container} relative z-10 pt-24 md:pt-36`}>
         <div className="grid gap-6 md:grid-cols-12 md:gap-8">
-          <FadeUp className="flex items-center gap-3 text-xs tracking-[0.22em] text-cream/75 uppercase md:col-span-3 md:items-start md:pt-4">
-            <span>(09)</span> Contact
-          </FadeUp>
-          <div className="md:col-span-9">
+          <div className="md:col-span-9 md:col-start-4">
             <h2 className="mb-10 text-[2.8rem] leading-[1] tracking-tight md:text-[5.6vw] xl:text-[5.5rem]">
               <RevealText text="Ready to Build" className="block" />
               <RevealText text="Something Reliable?" className="block" delay={0.12} />
@@ -514,7 +509,7 @@ export function Contact() {
                 <li key={s.label}>
                   <a href={s.href} target="_blank" rel="noreferrer" className="group inline-flex items-center gap-2">
                     {s.label}
-                    <span className="transition-transform duration-300 group-hover:translate-x-1 group-hover:-translate-y-1">↗</span>
+                    <ArrowUpRight className="h-4 w-4 transition-transform duration-300 group-hover:translate-x-1 group-hover:-translate-y-1" />
                   </a>
                 </li>
               ))}
